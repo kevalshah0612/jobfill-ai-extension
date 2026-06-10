@@ -1,0 +1,10 @@
+# Added by code-review-graph
+.code-review-graph/
+
+# Local assistant/tooling configuration
+.claude/
+.mcp.json
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

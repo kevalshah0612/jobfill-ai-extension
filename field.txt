@@ -1,0 +1,562 @@
+PAGE 1 DIAGNOSTIC: [
+  {
+    "id": "formField-source",
+    "type": "?",
+    "hiddenVal": "",
+    "roleOpts": 1,
+    "promptOpts": 1,
+    "selectedItems": 1
+  },
+  {
+    "id": "formField-candidateIsPreviousWorker",
+    "type": "radio(2)",
+    "hiddenVal": "",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-country",
+    "type": "input val=\"bc33aa3152ec42d4995f4791a106ed09\"",
+    "hiddenVal": "bc33aa3152ec42d4995f4791a106ed09",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-legalName--firstName",
+    "type": "input val=\"Keval\"",
+    "hiddenVal": "Keval",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-legalName--middleName",
+    "type": "input val=\"\"",
+    "hiddenVal": "",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-legalName--lastName",
+    "type": "input val=\"Shah\"",
+    "hiddenVal": "Shah",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-preferredCheck",
+    "type": "?",
+    "hiddenVal": "",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-addressLine1",
+    "type": "input val=\"265 Main Street\"",
+    "hiddenVal": "265 Main Street",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-addressLine2",
+    "type": "input val=\"Apt 1\"",
+    "hiddenVal": "Apt 1",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-city",
+    "type": "input val=\"Binghamton\"",
+    "hiddenVal": "Binghamton",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-countryRegion",
+    "type": "input val=\"9819bf0148e54f89adb255aa7bead635\"",
+    "hiddenVal": "9819bf0148e54f89adb255aa7bead635",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-postalCode",
+    "type": "input val=\"13905\"",
+    "hiddenVal": "13905",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-regionSubdivision1",
+    "type": "input val=\"\"",
+    "hiddenVal": "",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-phoneType",
+    "type": "input val=\"c18026e77576010bcb760fdd46438c05\"",
+    "hiddenVal": "c18026e77576010bcb760fdd46438c05",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-countryPhoneCode",
+    "type": "?",
+    "hiddenVal": "",
+    "roleOpts": 1,
+    "promptOpts": 1,
+    "selectedItems": 1
+  },
+  {
+    "id": "formField-phoneNumber",
+    "type": "input val=\"(607) 235-1181\"",
+    "hiddenVal": "(607) 235-1181",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "id": "formField-extension",
+    "type": "input val=\"\"",
+    "hiddenVal": "",
+    "roleOpts": 0,
+    "promptOpts": 0,
+    "selectedItems": 0
+  },
+  {
+    "PHONE_TYPE_ROLE_OPTS": [
+      "LinkedIn",
+      "United States of America (+1)",
+      "Select One",
+      "Landline",
+      "Mobile"
+    ],
+    "PHONE_TYPE_PROMPT_OPTS": [
+      "LinkedIn",
+      "United States of America (+1)"
+    ]
+  }
+]
+
+Without click add on experince and education
+
+PAGE 2 DIAGNOSTIC: [
+  {
+    "id": "formField-skills",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-linkedInAccount",
+    "val": "https://www.linkedin.com/in/keval-shah06",
+    "selectedItems": []
+  }
+]
+
+with click 3 times on experince and two time on education
+
+PAGE 2 DIAGNOSTIC: [
+  {
+    "id": "formField-jobTitle",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-companyName",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-location",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-currentlyWorkHere",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-startDate",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-endDate",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-roleDescription",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-jobTitle",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-companyName",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-location",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-currentlyWorkHere",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-startDate",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-endDate",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-roleDescription",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-jobTitle",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-companyName",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-location",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-currentlyWorkHere",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-startDate",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-endDate",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-roleDescription",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-school",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-degree",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-fieldOfStudy",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-gradeAverage",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-firstYearAttended",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-lastYearAttended",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-school",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-degree",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-fieldOfStudy",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-gradeAverage",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-firstYearAttended",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-lastYearAttended",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-skills",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-",
+    "val": "",
+    "selectedItems": []
+  },
+  {
+    "id": "formField-linkedInAccount",
+    "val": "https://www.linkedin.com/in/keval-shah06",
+    "selectedItems": []
+  },
+  {
+    "SCHOOL_SEARCH_LOCAL": true,
+    "SCHOOL_SEARCH_GLOBAL_SAME": true,
+    "SCHOOL_SEARCH_SELECTOR": "education-165--school"
+  },
+  {
+    "BINGHAMTON_RESULTS": [
+      "No Items."
+    ]
+  }
+]
+
+page 3:
+PAGE 3 DIAGNOSTIC: [
+  {
+    "id": "formField-b7809aee755e1056263efecd46aa0000",
+    "question": "Have you ever worked for IBM or a subsidiary of IBM?*",
+    "type": "dropdown",
+    "radios": []
+  },
+  {
+    "id": "formField-b7809aee755e1056263efecd46aa0006",
+    "question": "Do you hold any work authorization outside of your current location?*",
+    "type": "dropdown",
+    "radios": []
+  },
+  {
+    "id": "formField-b7809aee755e1056263eff66ea400001",
+    "question": "Do you require work authorization to work in the country of origin for this posi",
+    "type": "dropdown",
+    "radios": []
+  },
+  {
+    "id": "formField-b7809aee755e1056263eff66ea400004",
+    "question": "Are you willing to relocate?",
+    "type": "dropdown",
+    "radios": []
+  },
+  {
+    "id": "formField-b7809aee755e1056263eff66ea400007",
+    "question": "By selecting \"yes\" I certify that all information I provide to Red Hat in connec",
+    "type": "dropdown",
+    "radios": []
+  }
+]
+
+PAGE 4 DIAGNOSTIC: [
+  {
+    "id": "formField-gender",
+    "currentVal": "Select One",
+    "hiddenVal": "",
+    "selectedItem": "",
+    "roleOpts": [
+      "Select One",
+      "Female",
+      "Male",
+      "Select One",
+      "American Indian or Alaska Native (Not Hispanic or Latino) (United States of America)",
+      "Asian (Not Hispanic or Latino) (United States of America)",
+      "Black or African American (Not Hispanic or Latino) (United States of America)",
+      "Hispanic or Latino (United States of America)",
+      "I do not wish to answer. (United States of America)",
+      "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) (United States of America)",
+      "Two or More Races (Not Hispanic or Latino) (United States of America)",
+      "White (Not Hispanic or Latino) (United States of America)",
+      "Select One",
+      "Yes",
+      "No",
+      "Select One",
+      "I identify as one or more of the classifications of Protected Veterans listed above",
+      "I am not a Protected Veteran",
+      "I do not wish to answer"
+    ],
+    "promptOpts": []
+  },
+  {
+    "id": "formField-ethnicity",
+    "currentVal": "Select One",
+    "hiddenVal": "",
+    "selectedItem": "",
+    "roleOpts": [
+      "Select One",
+      "Female",
+      "Male",
+      "Select One",
+      "American Indian or Alaska Native (Not Hispanic or Latino) (United States of America)",
+      "Asian (Not Hispanic or Latino) (United States of America)",
+      "Black or African American (Not Hispanic or Latino) (United States of America)",
+      "Hispanic or Latino (United States of America)",
+      "I do not wish to answer. (United States of America)",
+      "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) (United States of America)",
+      "Two or More Races (Not Hispanic or Latino) (United States of America)",
+      "White (Not Hispanic or Latino) (United States of America)",
+      "Select One",
+      "Yes",
+      "No",
+      "Select One",
+      "I identify as one or more of the classifications of Protected Veterans listed above",
+      "I am not a Protected Veteran",
+      "I do not wish to answer"
+    ],
+    "promptOpts": []
+  },
+  {
+    "id": "formField-hispanicOrLatino",
+    "currentVal": "Select One",
+    "hiddenVal": "",
+    "selectedItem": "",
+    "roleOpts": [
+      "Select One",
+      "Female",
+      "Male",
+      "Select One",
+      "American Indian or Alaska Native (Not Hispanic or Latino) (United States of America)",
+      "Asian (Not Hispanic or Latino) (United States of America)",
+      "Black or African American (Not Hispanic or Latino) (United States of America)",
+      "Hispanic or Latino (United States of America)",
+      "I do not wish to answer. (United States of America)",
+      "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) (United States of America)",
+      "Two or More Races (Not Hispanic or Latino) (United States of America)",
+      "White (Not Hispanic or Latino) (United States of America)",
+      "Select One",
+      "Yes",
+      "No",
+      "Select One",
+      "I identify as one or more of the classifications of Protected Veterans listed above",
+      "I am not a Protected Veteran",
+      "I do not wish to answer"
+    ],
+    "promptOpts": []
+  },
+  {
+    "id": "formField-veteranStatus",
+    "currentVal": "Select One",
+    "hiddenVal": "",
+    "selectedItem": "",
+    "roleOpts": [
+      "Select One",
+      "Female",
+      "Male",
+      "Select One",
+      "American Indian or Alaska Native (Not Hispanic or Latino) (United States of America)",
+      "Asian (Not Hispanic or Latino) (United States of America)",
+      "Black or African American (Not Hispanic or Latino) (United States of America)",
+      "Hispanic or Latino (United States of America)",
+      "I do not wish to answer. (United States of America)",
+      "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino) (United States of America)",
+      "Two or More Races (Not Hispanic or Latino) (United States of America)",
+      "White (Not Hispanic or Latino) (United States of America)",
+      "Select One",
+      "Yes",
+      "No",
+      "Select One",
+      "I identify as one or more of the classifications of Protected Veterans listed above",
+      "I am not a Protected Veteran",
+      "I do not wish to answer"
+    ],
+    "promptOpts": []
+  }
+]
+
+PAGE 5 DIAGNOSTIC: [
+  {
+    "id": "formField-disabilityForm",
+    "val": "c17fb198564510000de6e6b35bb80000",
+    "radios": []
+  },
+  {
+    "id": "formField-name",
+    "val": "",
+    "radios": []
+  },
+  {
+    "id": "formField-employeeId",
+    "val": "",
+    "radios": []
+  },
+  {
+    "id": "formField-dateSignedOn",
+    "val": "",
+    "radios": []
+  },
+  {
+    "id": "formField-disabilityStatus",
+    "val": "",
+    "radios": [
+      {
+        "val": "on",
+        "label": "Yes, I have a disability, or have had one in the p",
+        "checked": false
+      },
+      {
+        "val": "on",
+        "label": "No, I do not have a disability and have not had on",
+        "checked": false
+      },
+      {
+        "val": "on",
+        "label": "I do not want to answer",
+        "checked": false
+      }
+    ]
+  },
+  {
+    "DATE_WRAPPER": "dateInputWrapper"
+  }
+]

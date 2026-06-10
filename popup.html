@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobFill AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="22" height="22" rx="6" fill="url(#grad)"/>
+      <path d="M6 11h10M11 6v10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      <defs><linearGradient id="grad" x1="0" y1="0" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/>
+      </linearGradient></defs>
+    </svg>
+    <span class="logo-text">JobFill <span class="logo-ai">AI</span></span>
+  </div>
+  <div class="header-right">
+    <span id="apiStatus" class="api-dot api-off" title="No API key"></span>
+    <!-- themeToggle button removed — light mode only -->
+  </div>
+</header>
+
+<!-- TABS -->
+<nav class="tabs" role="tablist">
+  <button class="tab active" role="tab" data-tab="fill" aria-selected="true">Fill</button>
+  <button class="tab" role="tab" data-tab="profile" aria-selected="false">Profile</button>
+  <button class="tab" role="tab" data-tab="skills" aria-selected="false">Skills</button>
+  <button class="tab" role="tab" data-tab="settings" aria-selected="false">Settings</button>
+</nav>
+
+<!-- ── FILL PANEL ── -->
+<section id="tab-fill" class="panel active" role="tabpanel">
+
+  <!-- Resume drop zone -->
+  <div class="resume-section">
+    <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Upload resume file">
+      <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt" class="sr-only">
+
+      <div id="dropEmpty">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="12" y1="18" x2="12" y2="12"/>
+          <line x1="9" y1="15" x2="15" y2="15"/>
+        </svg>
+        <div>
+          <div class="dz-title">Upload Resume</div>
+          <div class="dz-sub">PDF, DOC, TXT — per job</div>
+        </div>
+      </div>
+
+      <div id="dropLoaded" class="dz-loaded hidden">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+        <div class="dz-info">
+          <span id="dz-name" class="dz-name">resume.pdf</span>
+          <span class="dz-status">Parsed · tap to swap</span>
+        </div>
+        <button id="dzRemove" class="dz-remove" aria-label="Remove resume">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEX loader -->
+  <div style="padding: 0 14px 8px; flex-shrink: 0;">
+    <input type="file" id="texInput" accept=".tex" class="sr-only">
+    <button id="btnLoadTex" class="btn btn-outline btn-sm full-w" style="font-size:11.5px;">
+      📄 Load .tex file (experience + education)
+    </button>
+    <div id="texStatus" style="display:none; font-size:11px; margin-top:5px; padding:0 2px;"></div>
+  </div>
+
+  <!-- Status bar -->
+  <div id="statusWrap" class="status-wrap hidden">
+    <span class="status-dot-anim"></span>
+    <span id="statusMsg">Ready</span>
+  </div>
+
+  <!-- Action buttons -->
+  <div class="actions-section">
+    <button id="btnFill" class="btn btn-primary full-w" disabled>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Fill This Page
+    </button>
+    <button id="btnPreview" class="btn btn-outline btn-sm" title="Scan fields">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Scan
+    </button>
+  </div>
+
+  <!-- Field preview -->
+  <div id="previewWrap" class="preview-wrap hidden">
+    <div class="preview-hdr">
+      <span>Fields <span id="fieldCount" style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px;color:var(--text3);"></span></span>
+      <button id="closePreview" class="link-btn">Hide</button>
+    </div>
+    <div id="fieldGrid" class="field-grid"></div>
+  </div>
+
+  <!-- Ask AI -->
+  <div class="ai-bar">
+    <button id="btnAskAI" class="btn btn-outline btn-sm full-w btn-ai">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      Ask AI for Custom Questions
+    </button>
+  </div>
+
+  <!-- AI results -->
+  <div id="aiWrap" class="preview-wrap hidden" style="max-height:220px;">
+    <div class="preview-hdr phr-actions">
+      <span>AI Answers <span id="aiCount" style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10.5px;color:var(--text3);"></span></span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button id="btnApplyAI" class="btn btn-primary btn-sm" style="padding:4px 10px;font-size:11px;">Apply to Page</button>
+        <button id="closeAI" class="link-btn">Hide</button>
+      </div>
+    </div>
+    <div id="aiGrid" class="ai-grid"></div>
+  </div>
+
+  <!-- Page bar -->
+  <div class="page-bar">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    <span id="pageHost">—</span>
+  </div>
+</section>
+
+<!-- ── PROFILE PANEL ── -->
+<section id="tab-profile" class="panel" role="tabpanel">
+  <div class="scroll-area">
+    <div class="section-title">Personal</div>
+
+    <div class="field-row">
+      <div class="fg"><label for="pFirst">First Name</label><input id="pFirst" type="text" placeholder="Keval"></div>
+      <div class="fg"><label for="pLast">Last Name</label><input id="pLast" type="text" placeholder="Shah"></div>
+    </div>
+    <div class="fg"><label for="pEmail">Email</label><input id="pEmail" type="email" placeholder="you@email.com"></div>
+    <div class="field-row">
+      <div class="fg"><label for="pPhone">Phone</label><input id="pPhone" type="tel" placeholder="+1 (607) 235-1181"></div>
+      <div class="fg">
+        <label for="pPhoneType">Phone Type</label>
+        <select id="pPhoneType">
+          <option value="Mobile">Mobile</option>
+          <option value="Home">Home</option>
+          <option value="Work">Work</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-title mt">Address</div>
+    <div class="fg"><label for="pAddr1">Address Line 1</label><input id="pAddr1" type="text" placeholder="265 Main Street"></div>
+    <div class="fg"><label for="pAddr2">Address Line 2</label><input id="pAddr2" type="text" placeholder="Apt 1"></div>
+    <div class="field-row">
+      <div class="fg"><label for="pCity">City</label><input id="pCity" type="text" placeholder="Binghamton"></div>
+      <div class="fg"><label for="pState">State</label><input id="pState" type="text" placeholder="New York"></div>
+    </div>
+    <div class="field-row">
+      <div class="fg"><label for="pZip">Zip / Postal</label><input id="pZip" type="text" placeholder="13905"></div>
+      <div class="fg"><label for="pCountry">Country</label><input id="pCountry" type="text" placeholder="United States"></div>
+    </div>
+    <div class="fg"><label for="pCounty">County</label><input id="pCounty" type="text" placeholder="Broome"></div>
+
+    <div class="section-title mt">Professional</div>
+    <div class="fg"><label for="pLinkedIn">LinkedIn URL</label><input id="pLinkedIn" type="url" placeholder="https://linkedin.com/in/..."></div>
+    <div class="fg"><label for="pGitHub">GitHub URL</label><input id="pGitHub" type="url" placeholder="https://github.com/..."></div>
+    <div class="fg"><label for="pWebsite">Portfolio / Website</label><input id="pWebsite" type="url" placeholder="https://..."></div>
+    <div class="fg"><label for="pSalary">Expected Salary</label><input id="pSalary" type="text" placeholder="$120,000"></div>
+
+    <div class="field-row">
+      <div class="fg">
+        <label for="pWorkAuth">Work Authorization</label>
+        <select id="pWorkAuth">
+          <option value="">Status</option>
+          <option value="US Citizen">US Citizen</option>
+          <option value="Green Card">Green Card</option>
+          <option value="H1B Visa">H1B Visa</option>
+          <option value="OPT">OPT / STEM OPT</option>
+          <option value="CPT">CPT</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label for="pSponsorship">Need Sponsorship</label>
+        <select id="pSponsorship">
+          <option value="No">No</option>
+          <option value="Yes">Yes</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-title mt">EEO / Voluntary (auto-filled)</div>
+    <div class="field-row">
+      <div class="fg">
+        <label for="pGender">Gender</label>
+        <select id="pGender">
+          <option value="">Prefer not to say</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Non-binary">Non-binary</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label for="pVeteran">Veteran Status</label>
+        <select id="pVeteran">
+          <option value="I am not a protected veteran">Not a Veteran</option>
+          <option value="I identify as one or more of the classifications of a protected veteran">Protected Veteran</option>
+          <option value="">Prefer not to say</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="fg">
+        <label for="pDisability">Disability Status</label>
+        <select id="pDisability">
+          <option value="No, I do not have a disability">No disability</option>
+          <option value="Yes, I have a disability, or have had one in the past">Yes, I have a disability</option>
+          <option value="I don't wish to answer">Prefer not to answer</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label for="pEthnicity">Ethnicity / Race</label>
+        <select id="pEthnicity">
+          <option value="">Prefer not to say</option>
+          <option value="Asian">Asian</option>
+          <option value="White">White</option>
+          <option value="Hispanic or Latino">Hispanic or Latino</option>
+          <option value="Black or African American">Black or African American</option>
+          <option value="Two or More Races">Two or More Races</option>
+          <option value="I prefer not to self-identify">Prefer not to self-identify</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="fg"><label for="pSummary">Summary</label><textarea id="pSummary" rows="3" placeholder="Professional summary..."></textarea></div>
+
+    <div class="spacer"></div>
+    <button id="saveProfile" class="btn btn-primary full-w">Save Profile</button>
+    <div class="spacer"></div>
+  </div>
+</section>
+
+<!-- ── SKILLS PANEL ── -->
+<section id="tab-skills" class="panel" role="tabpanel">
+  <div class="skills-hdr">
+    <div id="skillsResumeLabel" class="skills-resume-lbl">Enter skills comma-separated or one per line</div>
+  </div>
+  <div class="skills-box-wrap">
+    <textarea id="skillsBox" class="skills-box" placeholder="Python, Java, React, AWS..."></textarea>
+  </div>
+  <div class="skills-actions">
+    <button id="extractSkills" class="btn btn-outline btn-sm">Extract from Resume</button>
+    <button id="saveSkills" class="btn btn-primary btn-sm">Save Skills</button>
+  </div>
+  <div id="skillChips" class="skill-chips"></div>
+</section>
+
+<!-- ── SETTINGS PANEL ── -->
+<section id="tab-settings" class="panel" role="tabpanel">
+  <div class="scroll-area">
+    <div class="section-title">Anthropic API</div>
+    <div class="settings-card">
+      <div class="fg" style="padding:10px 12px; border-bottom:1px solid var(--border);">
+        <label for="sApiKey">API Key</label>
+        <div class="input-row">
+          <input id="sApiKey" type="password" placeholder="sk-ant-...">
+          <button id="toggleKey" class="icon-btn-sm" aria-label="Toggle key visibility">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <span class="hint">Get key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com →</a></span>
+      </div>
+      <div class="fg" style="padding:10px 12px;">
+        <label for="sModel">Model</label>
+        <select id="sModel">
+          <option value="claude-haiku-4-5">Haiku 3.5 — Fast (~$0.001/app)</option>
+          <option value="claude-sonnet-4-5" selected>Sonnet 4.5 — Best (~$0.003/app)</option>
+          <option value="claude-opus-4-5">Opus 4.5 — Max (~$0.015/app)</option>
+        </select>
+        <span class="hint">API only used for custom questions — not basic fields</span>
+      </div>
+    </div>
+
+    <div class="section-title mt">Behavior</div>
+    <div class="settings-card">
+      <div class="toggle-row">
+        <div><div class="tl">Highlight filled fields</div><div class="ts">Green glow on autofilled inputs</div></div>
+        <label class="toggle"><input type="checkbox" id="sHighlight" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><div class="tl">Type skills one-by-one</div><div class="ts">Simulates real keystrokes in skills fields</div></div>
+        <label class="toggle"><input type="checkbox" id="sTypeSkills" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><div class="tl">AI custom questions</div><div class="ts">Use Claude for unknown form questions</div></div>
+        <label class="toggle"><input type="checkbox" id="sAiQ" checked><span class="slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><div class="tl">Auto-answer EEO/political</div><div class="ts">Race, veteran, disability — from profile</div></div>
+        <label class="toggle"><input type="checkbox" id="sEEO" checked><span class="slider"></span></label>
+      </div>
+    </div>
+
+    <div class="section-title mt">Data</div>
+    <div class="settings-card">
+      <div class="data-btns">
+        <button id="exportBtn" class="btn btn-outline btn-sm">Export JSON</button>
+        <button id="clearBtn" class="btn btn-outline btn-sm btn-danger">Clear All</button>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+    <div style="padding: 0 0 4px;">
+      <button id="saveSettings" class="btn btn-primary full-w">Save Settings</button>
+    </div>
+    <div class="version">JobFill AI v2.0</div>
+    <div class="spacer"></div>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="popup.js"></script>
+</body>
+</html>

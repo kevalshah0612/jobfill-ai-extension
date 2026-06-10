@@ -1,0 +1,6 @@
+/* JobFill AI highlight overlay */
+.jf-filled {
+  box-shadow: 0 0 0 2px rgba(99,102,241,.5) !important;
+  background: rgba(99,102,241,.04) !important;
+  transition: box-shadow .3s, background .3s !important;
+}
