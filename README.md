@@ -1,22 +1,103 @@
 # JobFill AI
 
-JobFill AI is a Chrome Manifest V3 extension that helps fill job application forms using saved profile data, uploaded resume files, structured LaTeX resume data, and optional Anthropic Claude answers for custom application questions.
+JobFill AI is a Chrome Manifest V3 extension for speeding up job applications. It combines saved profile data, resume uploads, structured LaTeX resume parsing, form scanning, Workday-specific automation, generic browser autofill logic, and optional Anthropic Claude support for custom application questions.
 
-It is built with plain HTML, CSS, and JavaScript. There is no build step, package manager, backend, or framework required.
+The project is intentionally lightweight: plain HTML, CSS, and JavaScript with no build step, no backend, and no package manager.
 
-## Features
+## What It Does
 
-- Autofills common job application fields such as name, email, phone, address, links, work authorization, sponsorship, salary, EEO fields, skills, education, and experience.
-- Includes dedicated Workday automation for multi-page application flows.
-- Provides a generic fallback filler for non-Workday forms.
-- Uploads and stores a resume locally for file upload fields.
-- Parses supported LaTeX resume macros into structured contact, skills, experience, education, and project data.
-- Scans the active page and previews detected fields before filling.
-- Stores profile, skills, resume data, and settings in `chrome.storage.local`.
-- Optionally calls Anthropic's Messages API from the extension popup to answer custom questions.
-- Supports JSON export and local data clearing from the settings tab.
+- Fills job application forms from a saved candidate profile.
+- Uploads a stored resume into supported file inputs.
+- Parses supported `.tex` resume files into structured experience, education, skills, projects, and contact data.
+- Extracts skills from parsed resume content.
+- Scans the active page before filling and previews detected fields.
+- Handles common Workday application pages, including personal info, experience, education, skills, voluntary disclosure, self-identification, and signature pages.
+- Falls back to generic form filling for non-Workday job forms.
+- Uses configurable default answers for common yes/no, dropdown, and text questions.
+- Optionally asks Anthropic Claude to answer custom free-response questions.
+- Stores all profile, resume, skill, API, and settings data locally in Chrome extension storage.
 
-## Repository Name Suggestions
+## Resume Features
+
+JobFill AI is designed around resume-driven applications.
+
+- Resume upload supports browser-side storage of PDF, DOC, DOCX, and TXT files from the popup.
+- Uploaded resumes are saved as base64 data in `chrome.storage.local` so the extension can reuse them for application file upload fields.
+- LaTeX resume loading supports structured extraction through `background.js`.
+- Parsed `.tex` data can populate:
+  - contact information
+  - skills
+  - work experience
+  - education
+  - projects
+  - summary text
+- Work experience and education entries are converted into date-aware structures for multi-page Workday forms.
+- Skills can be saved manually or extracted from the loaded LaTeX resume.
+
+## AI Features
+
+AI is optional. The basic autofill workflow works without any external API.
+
+When enabled, JobFill AI can use Anthropic Claude through the Messages API to help with application-specific questions that are not covered by profile fields or default mappings.
+
+AI-powered flow:
+
+1. The extension scans the active job application page.
+2. It collects visible custom questions.
+3. It builds a candidate context from saved profile, skills, resume, education, and experience data.
+4. It sends the prompt to Anthropic using the user's API key.
+5. It displays the returned answers in the popup.
+6. The user can apply those answers back to the page.
+
+The API key is stored locally in Chrome extension storage. There is no proxy server in this project.
+
+## AI Tools And Coding Agents
+
+This repository is friendly to AI-assisted development and coding agents.
+
+- `CLAUDE.md` documents the project architecture, constraints, and development workflow for Claude Code and other coding assistants.
+- The project can be edited with coding agents such as Codex, Claude Code, or similar AI development tools.
+- The codebase includes local configuration support for code-review graph tooling through MCP, while local MCP/database files are ignored from git.
+- The extension design keeps most behavior in plain JavaScript, making it easy for AI agents to inspect, modify, and reason about the project without a build system.
+- `popup.js` is the main implementation surface for agents working on UI, storage, scanning, AI questions, and fill automation.
+- `defaults.json` gives AI agents and developers a low-risk place to improve answer mappings without touching the fill engine.
+
+Suggested agent workflow:
+
+1. Read `manifest.json` to understand Chrome permissions and entry points.
+2. Read `popup.html`, `popup.css`, and `popup.js` for the extension UI and behavior.
+3. Read `background.js` for LaTeX resume parsing.
+4. Update `defaults.json` for common field-answer behavior.
+5. Reload the unpacked extension in Chrome and test on real application forms.
+
+## Supported Application Workflows
+
+JobFill AI has dedicated logic for Workday-style forms and a generic fallback for other sites.
+
+Workday support includes:
+
+- candidate personal information
+- address and phone fields
+- source/referral fields
+- previous employment questions
+- work experience sections
+- education sections
+- skill multiselect fields
+- LinkedIn and portfolio fields
+- resume upload fields
+- primary/custom questions
+- EEO and voluntary disclosure fields
+- self-identification and signature pages
+
+Generic support includes:
+
+- text inputs
+- email inputs
+- phone inputs
+- textareas
+- basic label/placeholder/name matching
+
+## Repository Name
 
 Recommended GitHub repository name:
 
@@ -29,6 +110,7 @@ Other good options:
 - `jobfill-ai`
 - `chrome-jobfill-ai`
 - `workday-jobfill-extension`
+- `resume-jobfill-ai`
 
 ## Project Structure
 
@@ -37,14 +119,14 @@ Other good options:
 |-- manifest.json       # Chrome MV3 extension manifest
 |-- popup.html          # Extension popup UI
 |-- popup.css           # Popup styling
-|-- popup.js            # Main UI, storage, scanning, AI, and fill logic
+|-- popup.js            # UI, storage, scanning, AI, and fill automation
 |-- background.js       # Service worker and LaTeX resume parser
-|-- content.js          # Minimal page navigation observer
-|-- content.css         # Styles injected/available to content pages
-|-- defaults.json       # Configurable default answer patterns and mappings
+|-- content.js          # Minimal SPA navigation observer
+|-- content.css         # Content-page style resource
+|-- defaults.json       # Default answer patterns and mappings
 |-- icons/              # Extension icons
 |-- field.txt           # Field/reference notes
-|-- CLAUDE.md           # Developer notes for AI-assisted development
+|-- CLAUDE.md           # AI coding-agent development notes
 `-- README.md
 ```
 
@@ -71,8 +153,6 @@ After editing files, reload the extension from `chrome://extensions` and reopen 
 
 ## Anthropic Setup
 
-The extension can use Anthropic Claude for custom application questions. This is optional.
-
 1. Create an API key at `https://console.anthropic.com`.
 2. Open the extension popup.
 3. Go to **Settings**.
@@ -80,19 +160,20 @@ The extension can use Anthropic Claude for custom application questions. This is
 5. Choose a model.
 6. Save settings.
 
-The API key is stored locally in Chrome extension storage and is used directly from the popup context. There is no backend proxy in this project.
+The current UI includes model options for Claude Haiku, Sonnet, and Opus variants. Update `popup.html` and `popup.js` together if model names or defaults change.
 
 ## Data And Privacy
 
-- Profile, skills, resume data, settings, and API key are stored in `chrome.storage.local`.
-- Resume uploads are stored locally as base64 data for browser-side form upload automation.
-- Basic autofill does not require an external API.
-- Anthropic is only contacted when the AI custom-question workflow is used.
-- Before publishing this repository publicly, review `popup.js` for any personal default profile values you may want to replace.
+- Profile data is stored locally in `chrome.storage.local`.
+- Skills are stored locally in `chrome.storage.local`.
+- Resume files are stored locally as base64 data for browser-side upload automation.
+- Parsed resume structures are stored locally with the resume data.
+- Anthropic API keys are stored locally in Chrome extension storage.
+- Basic autofill does not call any external API.
+- Anthropic is only contacted when the custom-question AI workflow is used.
+- Before publishing publicly, review `popup.js` for any personal default profile values you may want to replace.
 
 ## Development
-
-This project uses vanilla browser APIs and Chrome extension APIs.
 
 There is currently:
 
@@ -100,6 +181,7 @@ There is currently:
 - no test suite
 - no linter configuration
 - no `package.json`
+- no backend service
 
 Common development loop:
 
@@ -107,15 +189,28 @@ Common development loop:
 2. Reload the unpacked extension in `chrome://extensions`.
 3. Open a target application page.
 4. Test scan/fill behavior from the popup.
-5. Inspect the extension popup or page console if debugging is needed.
+5. Inspect the extension popup console or page console if debugging is needed.
 
-## Notes For Contributors
+## Architecture Notes
 
-- `popup.js` contains most of the application logic.
+- `popup.js` contains most application logic.
 - Form-filling code is injected into the active tab with `chrome.scripting.executeScript`.
-- Injected functions must be self-contained because they run in the target page context.
+- Injected functions must be self-contained because they run inside the target page context.
+- `content.js` stays intentionally small and only observes SPA URL changes.
+- `background.js` handles messages for structured LaTeX parsing.
 - Workday support relies heavily on `[data-automation-id]` attributes.
-- `defaults.json` is the best place to adjust common yes/no answers, dropdown defaults, degree mapping, and Workday field mappings without changing code.
+- `defaults.json` is the best place to adjust common answers, dropdown defaults, degree mapping, and Workday field mappings.
+
+## Permissions
+
+The extension uses these Chrome permissions:
+
+- `activeTab`: read and interact with the active job application tab after user action.
+- `scripting`: inject scan and fill logic into the active page.
+- `storage`: save profile, settings, resume, and skills locally.
+- `tabs`: read active tab metadata such as the current URL/hostname.
+
+Host permissions are set for `http://*/*` and `https://*/*` so the extension can work across job application domains.
 
 ## License
 
